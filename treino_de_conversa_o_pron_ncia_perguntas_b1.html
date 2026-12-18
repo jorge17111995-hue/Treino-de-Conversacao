@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treino de Conversação & Pronúncia — Perguntas B1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+    .speaking-active {
+      animation: pulse-ring 1.4s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- Cabeçalho Principal -->
+  <header class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-indigo-50 mb-2">
+            <span>🎧</span> Nível B1 • 148 Perguntas &amp; Respostas
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Treino de Conversação &amp; Pronúncia
+          </h1>
+          <p class="text-indigo-100 text-sm sm:text-base mt-1">
+            Ouça perguntas e respostas em inglês, pratique sua fala e revele as traduções quando precisar.
+          </p>
+        </div>
+
+        <!-- Cartão de Progresso -->
+        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 min-w-[220px] border border-white/20">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-indigo-100 mb-1.5">
+            <span>Seu Progresso</span>
+            <span id="progress-text">0 / 148 (0%)</span>
+          </div>
+          <div class="w-full bg-indigo-950/40 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="mt-2 flex justify-end">
+            <button id="btn-reset-progress" type="button" class="text-xs text-indigo-100 hover:text-white underline underline-offset-2 transition">
+              Zerar progresso
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Controles Fixa (Sticky) -->
+  <section class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
+      <!-- Linha 1: Busca + Categoria + Voz + Velocidade -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+        <!-- Busca -->
+        <div class="lg:col-span-4 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar pergunta, resposta ou nº..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          />
+        </div>
+
+        <!-- Categoria -->
+        <div class="lg:col-span-3">
+          <select
+            id="category-select"
+            aria-label="Filtrar por categoria"
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          >
+            <option value="all">Todas as categorias (148)</option>
+            <option value="rotina">Rotina &amp; Present Simple</option>
+            <option value="tobe">To Be &amp; Descrições</option>
+            <option value="continuous">Present Continuous</option>
+            <option value="futuro">Futuro &amp; Modais</option>
+            <option value="passado">Passado</option>
+          </select>
+        </div>
+
+        <!-- Seletor de Voz -->
+        <div class="lg:col-span-3">
+          <select
+            id="voice-select"
+            aria-label="Selecionar voz em inglês"
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          >
+            <option value="">Carregando vozes em inglês...</option>
+          </select>
+        </div>
+
+        <!-- Velocidade -->
+        <div class="lg:col-span-2 flex rounded-xl overflow-hidden border border-slate-300 bg-slate-50">
+          <button
+            id="speed-normal"
+            type="button"
+            class="flex-1 py-2 text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition"
+            title="Velocidade normal (1.0x)"
+          >
+            1.0x
+          </button>
+          <button
+            id="speed-slow"
+            type="button"
+            class="flex-1 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition"
+            title="Velocidade lenta (0.75x)"
+          >
+            0.75x
+          </button>
+        </div>
+      </div>
+
+      <!-- Linha 2: Ações Globais + Contador -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-toggle-all-translations"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition"
+          >
+            <span>👁️</span>
+            <span id="label-toggle-translations">Mostrar Todas as Traduções</span>
+          </button>
+
+          <button
+            id="btn-practice-mode"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition"
+          >
+            <span>🧠</span>
+            <span id="label-practice-mode">Modo Prática: Ocultar Respostas</span>
+          </button>
+
+          <button
+            id="btn-stop-audio"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition"
+          >
+            <span>⏹️</span> Parar Áudio
+          </button>
+        </div>
+
+        <div class="text-xs sm:text-sm font-medium text-slate-500">
+          Exibindo <span id="visible-count" class="font-bold text-slate-800">148</span> de 148
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aviso caso navegador não suporte Web Speech API -->
+  <div id="speech-warning" class="hidden max-w-5xl mx-auto px-4 sm:px-6 mt-4 w-full">
+    <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 text-sm">
+      <strong>Aviso:</strong> Seu navegador não suporta síntese de voz (Web Speech API). Tente abrir esta página no Google Chrome, Edge ou Safari para ouvir os áudios em inglês.
+    </div>
+  </div>
+
+  <!-- Lista de Perguntas -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full">
+    <div id="cards-container" class="space-y-4"></div>
+
+    <!-- Estado Vazio -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <div class="text-4xl mb-3">🔍</div>
+      <h2 class="text-lg font-bold text-slate-800">Nenhuma pergunta encontrada</h2>
+      <p class="text-sm text-slate-500 mt-1">Tente limpar o filtro de busca ou selecionar outra categoria.</p>
+      <button id="btn-clear-filters" type="button" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+        Limpar filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- Modal de Confirmação (sem usar confirm/alert nativos) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900">Zerar progresso?</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        Isso vai desmarcar todas as perguntas marcadas como "Praticada". Deseja continuar?
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Cancelar
+        </button>
+        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+          Sim, zerar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 text-center text-xs sm:text-sm text-slate-500">
+      Treino de Conversação &amp; Pronúncia — Perguntas B1 • Funciona 100% offline no navegador via Web Speech API.
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. BASE DE DADOS COMPLETA — TODAS AS 148 PERGUNTAS B1
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      { id: 1, cat: "rotina", q: "What do you do for a living?", a: "I work as a software developer at a tech company, and I really enjoy what I do.", qt: "O que você faz da vida?", at: "Eu trabalho como desenvolvedor de software em uma empresa de tecnologia e gosto muito do que faço." },
+      { id: 2, cat: "rotina", q: "How many siblings do you have?", a: "I have two siblings: an older brother and a younger sister.", qt: "Quantos irmãos você tem?", at: "Eu tenho dois irmãos: um irmão mais velho e uma irmã mais nova." },
+      { id: 3, cat: "rotina", q: "Who do you live with?", a: "I live with my parents and our dog in a quiet neighborhood.", qt: "Com quem você mora?", at: "Eu moro com meus pais e nosso cachorro em um bairro tranquilo." },
+      { id: 4, cat: "tobe", q: "What grade are you in?", a: "I'm not in school anymore; I finished university two years ago.", qt: "Em que série você está?", at: "Eu não estou mais na escola; terminei a universidade há dois anos." },
+      { id: 5, cat: "rotina", q: "When do you come here?", a: "I usually come here on Tuesdays and Thursdays in the evening.", qt: "Quando você vem aqui?", at: "Eu geralmente venho aqui às terças e quintas-feiras à noite." },
+      { id: 6, cat: "rotina", q: "How often do you come here?", a: "I come here twice a week to practice my English.", qt: "Com que frequência você vem aqui?", at: "Eu venho aqui duas vezes por semana para praticar meu inglês." },
+      { id: 7, cat: "rotina", q: "How do you come here?", a: "I usually take the bus, but sometimes I walk when the weather is nice.", qt: "Como você vem para cá?", at: "Eu geralmente pego o ônibus, mas às vezes venho a pé quando o tempo está bom." },
+      { id: 8, cat: "rotina", q: "Why do you walk?", a: "I walk because it's good exercise and it helps me relax after work.", qt: "Por que você anda a pé?", at: "Eu ando a pé porque é um bom exercício e me ajuda a relaxar depois do trabalho." },
+      { id: 9, cat: "rotina", q: "How far away do you work?", a: "I work about ten kilometers away from my house, so it's not too far.", qt: "A que distância você trabalha?", at: "Eu trabalho a cerca de dez quilômetros da minha casa, então não é muito longe." },
+      { id: 10, cat: "rotina", q: "Do you take a bath just on Saturdays?", a: "No, of course not! I take a shower every single day.", qt: "Você toma banho só aos sábados?", at: "Não, claro que não! Eu tomo banho todos os dias." },
+      { id: 11, cat: "rotina", q: "When do you take a shower?", a: "I usually take a shower in the morning before work and again before going to bed.", qt: "Quando você toma banho?", at: "Eu geralmente tomo banho de manhã antes do trabalho e novamente antes de ir dormir." },
+      { id: 12, cat: "rotina", q: "What time do you generally get up?", a: "I generally get up at 6:30 a.m. on weekdays, and a bit later on weekends.", qt: "A que horas você geralmente se levanta?", at: "Eu geralmente me levanto às 6h30 durante a semana e um pouco mais tarde nos fins de semana." },
+      { id: 13, cat: "rotina", q: "What time do you generally sleep?", a: "I generally go to sleep around 11:00 p.m. so I can get enough rest.", qt: "A que horas você geralmente dorme?", at: "Eu geralmente vou dormir por volta das 23h para conseguir descansar o suficiente." },
+      { id: 14, cat: "rotina", q: "What time do you generally have breakfast?", a: "I usually have breakfast at 7:00 a.m. I like having coffee and toast.", qt: "A que horas você geralmente toma café da manhã?", at: "Eu geralmente tomo café da manhã às 7h. Gosto de tomar café com torradas." },
+      { id: 15, cat: "rotina", q: "What time do you generally have lunch?", a: "I generally have lunch at 12:30 p.m. during my break at work.", qt: "A que horas você geralmente almoça?", at: "Eu geralmente almoço às 12h30 durante o meu intervalo no trabalho." },
+      { id: 16, cat: "rotina", q: "What time do you generally have dinner?", a: "I usually have dinner around 8:00 p.m. with my family.", qt: "A que horas você geralmente janta?", at: "Eu geralmente janto por volta das 20h com a minha família." },
+      { id: 17, cat: "tobe", q: "What time is it?", a: "It's a quarter past three right now.", qt: "Que horas são?", at: "São três e quinze agora." },
+      { id: 18, cat: "rotina", q: "How many books do you read every year?", a: "I try to read around ten to twelve books every year, mostly fiction and biographies.", qt: "Quantos livros você lê todos os anos?", at: "Eu tento ler cerca de dez a doze livros por ano, principalmente ficção e biografias." },
+      { id: 19, cat: "rotina", q: "How many dollars do you need?", a: "I think I need about fifty dollars to buy the groceries for the week.", qt: "De quantos dólares você precisa?", at: "Acho que preciso de cerca de cinquenta dólares para fazer as compras da semana." },
+      { id: 20, cat: "rotina", q: "How much sugar do you use in your coffee?", a: "I don't use any sugar in my coffee; I prefer drinking it black.", qt: "Quanto açúcar você usa no seu café?", at: "Eu não uso açúcar no meu café; prefiro tomá-lo puro." },
+      { id: 21, cat: "rotina", q: "Why do you study English?", a: "I study English because I want better job opportunities and I love traveling abroad.", qt: "Por que você estuda inglês?", at: "Eu estudo inglês porque quero melhores oportunidades de emprego e amo viajar para o exterior." },
+      { id: 22, cat: "rotina", q: "How long do you stay at school?", a: "I stay at school for about two hours every class.", qt: "Quanto tempo você fica na escola?", at: "Eu fico na escola por cerca de duas horas em cada aula." },
+      { id: 23, cat: "rotina", q: "What time do you return home?", a: "I usually return home around 6:30 p.m., depending on the traffic.", qt: "A que horas você volta para casa?", at: "Eu geralmente volto para casa por volta das 18h30, dependendo do trânsito." },
+      { id: 24, cat: "rotina", q: "Who do you have lunch and dinner with?", a: "I have lunch with my coworkers, and I usually have dinner with my family at home.", qt: "Com quem você almoça e janta?", at: "Eu almoço com meus colegas de trabalho e geralmente janto com minha família em casa." },
+      { id: 25, cat: "rotina", q: "Do you have nightmares?", a: "Rarely, only when I'm really stressed or watch a scary movie before bed.", qt: "Você tem pesadelos?", at: "Raramente, só quando estou muito estressado ou assisto a um filme de terror antes de dormir." },
+      { id: 26, cat: "rotina", q: "When do you go out with your friends?", a: "I usually go out with my friends on Friday or Saturday nights.", qt: "Quando você sai com seus amigos?", at: "Eu geralmente saio com meus amigos nas noites de sexta ou sábado." },
+      { id: 27, cat: "passado", q: "Who was your teacher last semester?", a: "My teacher last semester was Mr. Silva, and his classes were really engaging.", qt: "Quem foi o seu professor no semestre passado?", at: "Meu professor no semestre passado foi o Sr. Silva, e as aulas dele eram muito envolventes." },
+      { id: 28, cat: "tobe", q: "What color are your clothes?", a: "Today I'm wearing a navy blue t-shirt and black jeans.", qt: "De que cor são suas roupas?", at: "Hoje estou usando uma camiseta azul-marinho e calça jeans preta." },
+      { id: 29, cat: "tobe", q: "How old are you?", a: "I'm twenty-eight years old, and my birthday is in November.", qt: "Quantos anos você tem?", at: "Eu tenho vinte e oito anos e meu aniversário é em novembro." },
+      { id: 30, cat: "tobe", q: "How old is your classmate?", a: "My classmate is twenty-four years old, just a bit younger than me.", qt: "Quantos anos tem o seu colega de classe?", at: "Meu colega de classe tem vinte e quatro anos, apenas um pouco mais novo do que eu." },
+      { id: 31, cat: "tobe", q: "How old am I?", a: "If I had to guess, I'd say you look like you're in your early thirties.", qt: "Quantos anos eu tenho?", at: "Se eu tivesse que adivinhar, diria que você parece estar no início dos trinta anos." },
+      { id: 32, cat: "tobe", q: "Whose case is this?", a: "I think that case belongs to Sarah; she left it on the desk earlier.", qt: "De quem é este estojo / esta mala?", at: "Acho que esse estojo pertence à Sarah; ela o deixou na mesa mais cedo." },
+      { id: 33, cat: "tobe", q: "Are you in the office now?", a: "No, I'm working from home today because I have a few online meetings.", qt: "Você está no escritório agora?", at: "Não, estou trabalhando de casa hoje porque tenho algumas reuniões online." },
+      { id: 34, cat: "tobe", q: "Is he still sick?", a: "He's feeling much better now, though he still has a slight cough.", qt: "Ele ainda está doente?", at: "Ele está se sentindo muito melhor agora, embora ainda esteja com uma leve tosse." },
+      { id: 35, cat: "tobe", q: "Are they married?", a: "Yes, they've been happily married for almost five years.", qt: "Eles são casados?", at: "Sim, eles estão casados e felizes há quase cinco anos." },
+      { id: 36, cat: "tobe", q: "Are you all right?", a: "Yes, I'm completely fine, thanks for asking! I'm just a little tired.", qt: "Você está bem?", at: "Sim, estou completamente bem, obrigado por perguntar! Só estou um pouco cansado." },
+      { id: 37, cat: "tobe", q: "Are those your parents?", a: "Yes, those are my parents standing near the entrance.", qt: "Aqueles são seus pais?", at: "Sim, aqueles são meus pais em pé perto da entrada." },
+      { id: 38, cat: "tobe", q: "How big is your family?", a: "My family is quite big; I have lots of aunts, uncles, and cousins.", qt: "Qual é o tamanho da sua família?", at: "Minha família é bem grande; tenho muitos tios, tias e primos." },
+      { id: 39, cat: "rotina", q: "Where does your sister work?", a: "My sister works at a local hospital as a nurse.", qt: "Onde sua irmã trabalha?", at: "Minha irmã trabalha em um hospital local como enfermeira." },
+      { id: 40, cat: "rotina", q: "Where does your sister live?", a: "She lives in an apartment downtown, about twenty minutes from here.", qt: "Onde sua irmã mora?", at: "Ela mora em um apartamento no centro, a cerca de vinte minutos daqui." },
+      { id: 41, cat: "tobe", q: "What’s your uncle’s name?", a: "My uncle's name is Roberto, and he's my mother's older brother.", qt: "Qual é o nome do seu tio?", at: "O nome do meu tio é Roberto, e ele é o irmão mais velho da minha mãe." },
+      { id: 42, cat: "rotina", q: "What does your mother like to do?", a: "My mother loves gardening, cooking new recipes, and watching movies.", qt: "O que sua mãe gosta de fazer?", at: "Minha mãe adora jardinagem, cozinhar novas receitas e assistir a filmes." },
+      { id: 43, cat: "rotina", q: "What does your aunt do?", a: "My aunt is a high school history teacher and she's very passionate about it.", qt: "O que sua tia faz?", at: "Minha tia é professora de história do ensino médio e é muito apaixonada pelo que faz." },
+      { id: 44, cat: "rotina", q: "How long does he study?", a: "He usually studies for about two hours every afternoon.", qt: "Por quanto tempo ele estuda?", at: "Ele geralmente estuda por cerca de duas horas todas as tardes." },
+      { id: 45, cat: "rotina", q: "How often does he study?", a: "He studies five days a week, from Monday to Friday.", qt: "Com que frequência ele estuda?", at: "Ele estuda cinco dias por semana, de segunda a sexta-feira." },
+      { id: 46, cat: "rotina", q: "Where does she study?", a: "She studies at the public library because it's quiet and easy to focus there.", qt: "Onde ela estuda?", at: "Ela estuda na biblioteca pública porque é silencioso e fácil de se concentrar lá." },
+      { id: 47, cat: "tobe", q: "Are you hungry?", a: "Yes, I'm actually starving! I haven't eaten anything since breakfast.", qt: "Você está com fome?", at: "Sim, na verdade estou morrendo de fome! Não comi nada desde o café da manhã." },
+      { id: 48, cat: "tobe", q: "Am I a teacher?", a: "Yes, you are our English teacher, and you explain things very clearly.", qt: "Eu sou um professor?", at: "Sim, você é o nosso professor de inglês e explica as coisas muito bem." },
+      { id: 49, cat: "tobe", q: "Are your parents in the class?", a: "No, they aren't. They're at home right now.", qt: "Seus pais estão na sala de aula?", at: "Não, eles não estão. Eles estão em casa agora." },
+      { id: 50, cat: "futuro", q: "Can you sing?", a: "Not very well, to be honest, but I still love singing in the shower!", qt: "Você sabe cantar?", at: "Não muito bem, para ser sincero, mas ainda assim adoro cantar no chuveiro!" },
+      { id: 51, cat: "rotina", q: "How long does it take you to get to your office?", a: "It usually takes me about thirty minutes by car, or forty-five during rush hour.", qt: "Quanto tempo você leva para chegar ao seu escritório?", at: "Geralmente levo cerca de trinta minutos de carro, ou quarenta e cinco no horário de pico." },
+      { id: 52, cat: "rotina", q: "How long does he stay in the office after lunch?", a: "He usually stays in the office for about four more hours until 5:30 p.m.", qt: "Quanto tempo ele fica no escritório depois do almoço?", at: "Ele geralmente fica no escritório por cerca de mais quatro horas, até as 17h30." },
+      { id: 53, cat: "tobe", q: "What is his house like?", a: "His house is modern, spacious, and has a lovely backyard with trees.", qt: "Como é a casa dele?", at: "A casa dele é moderna, espaçosa e tem um quintal adorável com árvores." },
+      { id: 54, cat: "rotina", q: "Do you get a ride to come to your house?", a: "Sometimes a coworker gives me a ride, which is really helpful on rainy days.", qt: "Você pega carona para voltar para casa?", at: "Às vezes um colega de trabalho me dá carona, o que ajuda muito em dias chuvosos." },
+      { id: 55, cat: "tobe", q: "Is it 10 o’clock now?", a: "No, it's already 10:20. Time is flying today!", qt: "São 10 horas agora?", at: "Não, já são 10h20. O tempo está voando hoje!" },
+      { id: 56, cat: "tobe", q: "Is my wallet with you?", a: "No, I don't have it. Did you check the pocket of your jacket?", qt: "Minha carteira está com você?", at: "Não, não está comigo. Você olhou no bolso da sua jaqueta?" },
+      { id: 57, cat: "continuous", q: "Is the teacher teaching English?", a: "Yes, the teacher is explaining how to use different verb tenses in English.", qt: "O professor está ensinando inglês?", at: "Sim, o professor está explicando como usar diferentes tempos verbais em inglês." },
+      { id: 58, cat: "tobe", q: "Is your mother here?", a: "No, she isn't here right now; she went to the supermarket.", qt: "Sua mãe está aqui?", at: "Não, ela não está aqui agora; ela foi ao supermercado." },
+      { id: 59, cat: "continuous", q: "Are your parents traveling?", a: "Yes, they're traveling around the south of the country this week.", qt: "Seus pais estão viajando?", at: "Sim, eles estão viajando pelo sul do país esta semana." },
+      { id: 60, cat: "tobe", q: "Are you thirsty?", a: "Yes, I am. A glass of cold water would be great right now.", qt: "Você está com sede?", at: "Sim, estou. Um copo de água gelada seria ótimo agora." },
+      { id: 61, cat: "tobe", q: "Are you tired?", a: "A little bit, because I had a very busy day at work.", qt: "Você está cansado?", at: "Um pouco, porque tive um dia muito corrido no trabalho." },
+      { id: 62, cat: "tobe", q: "Am I your doctor?", a: "No, you aren't my doctor; you're my English teacher!", qt: "Eu sou o seu médico?", at: "Não, você não é o meu médico; você é o meu professor de inglês!" },
+      { id: 63, cat: "tobe", q: "Is there a table in the class?", a: "Yes, there is a big table at the front of the classroom for the teacher.", qt: "Há uma mesa na sala de aula?", at: "Sim, há uma mesa grande na frente da sala de aula para o professor." },
+      { id: 64, cat: "tobe", q: "Are there pictures on the wall?", a: "Yes, there are a few colorful posters and pictures hanging on the wall.", qt: "Há quadros na parede?", at: "Sim, há alguns pôsteres coloridos e quadros pendurados na parede." },
+      { id: 65, cat: "tobe", q: "Is there a police officer outside?", a: "Yes, there's a police officer directing traffic at the corner.", qt: "Há um policial lá fora?", at: "Sim, há um policial orientando o trânsito na esquina." },
+      { id: 66, cat: "tobe", q: "Are there eggs in the box?", a: "Let me check. Yes, there are still six eggs left in the box.", qt: "Há ovos na caixa?", at: "Deixe-me ver. Sim, ainda restam seis ovos na caixa." },
+      { id: 67, cat: "tobe", q: "Are there lights on in the bedroom?", a: "No, all the lights in the bedroom are turned off.", qt: "Há luzes acesas no quarto?", at: "Não, todas as luzes do quarto estão apagadas." },
+      { id: 68, cat: "tobe", q: "Is there any milk in the fridge?", a: "Yes, there's a full carton of milk on the top shelf.", qt: "Tem leite na geladeira?", at: "Sim, há uma caixa cheia de leite na prateleira de cima." },
+      { id: 69, cat: "continuous", q: "What are you doing?", a: "I'm practicing my English conversation skills right now.", qt: "O que você está fazendo?", at: "Estou praticando minhas habilidades de conversação em inglês agora." },
+      { id: 70, cat: "continuous", q: "What’s she doing?", a: "She's reading an article on her laptop and taking some notes.", qt: "O que ela está fazendo?", at: "Ela está lendo um artigo no notebook dela e fazendo algumas anotações." },
+      { id: 71, cat: "tobe", q: "Where’s the toothbrush?", a: "The toothbrush is in the bathroom, right next to the sink.", qt: "Onde está a escova de dentes?", at: "A escova de dentes está no banheiro, bem ao lado da pia." },
+      { id: 72, cat: "tobe", q: "How’s the weather today?", a: "It's sunny and warm today, with just a light breeze.", qt: "Como está o tempo hoje?", at: "Está ensolarado e quente hoje, com apenas uma brisa leve." },
+      { id: 73, cat: "continuous", q: "Who is crying?", a: "That's the neighbor's baby; I think he's just sleepy.", qt: "Quem está chorando?", at: "É o bebê do vizinho; acho que ele só está com sono." },
+      { id: 74, cat: "continuous", q: "Who is sitting down?", a: "Most of the students are sitting down and listening to the lecture.", qt: "Quem está sentado?", at: "A maioria dos alunos está sentada ouvindo a palestra." },
+      { id: 75, cat: "tobe", q: "Is Brazil a city or a country?", a: "Brazil is a country—in fact, it's the largest country in South America.", qt: "O Brasil é uma cidade ou um país?", at: "O Brasil é um país — na verdade, é o maior país da América do Sul." },
+      { id: 76, cat: "tobe", q: "What’s the capital of Brazil?", a: "The capital of Brazil is Brasília, which was built in the 1960s.", qt: "Qual é a capital do Brasil?", at: "A capital do Brasil é Brasília, que foi construída na década de 1960." },
+      { id: 77, cat: "tobe", q: "Is Brazil located in Europe or South America?", a: "Brazil is located in South America.", qt: "O Brasil está localizado na Europa ou na América do Sul?", at: "O Brasil está localizado na América do Sul." },
+      { id: 78, cat: "tobe", q: "Is your mother blonde or brunette?", a: "My mother is a brunette, with dark brown hair.", qt: "Sua mãe é loira ou morena?", at: "Minha mãe é morena, com cabelo castanho escuro." },
+      { id: 79, cat: "tobe", q: "Are you single or married?", a: "I'm single at the moment, focusing on my career and studies.", qt: "Você é solteiro ou casado?", at: "Estou solteiro no momento, focado na minha carreira e nos meus estudos." },
+      { id: 80, cat: "continuous", q: "Where are you going tomorrow?", a: "Tomorrow I'm going to visit my grandparents in the countryside.", qt: "Aonde você vai amanhã?", at: "Amanhã vou visitar meus avós no interior." },
+      { id: 81, cat: "continuous", q: "Is your father going to the USA next year?", a: "Yes, he's planning a business trip to the USA next spring.", qt: "Seu pai vai para os EUA no ano que vem?", at: "Sim, ele está planejando uma viagem de negócios para os EUA na próxima primavera." },
+      { id: 82, cat: "continuous", q: "Are you going home now?", a: "Yes, I'm heading home right now because it's getting late.", qt: "Você está indo para casa agora?", at: "Sim, estou indo para casa agora porque está ficando tarde." },
+      { id: 83, cat: "continuous", q: "How are you feeling?", a: "I'm feeling great today, full of energy and motivated.", qt: "Como você está se sentindo?", at: "Estou me sentindo ótimo hoje, cheio de energia e motivado." },
+      { id: 84, cat: "tobe", q: "What’s the matter?", a: "Nothing serious, I just have a mild headache from staring at the screen all day.", qt: "Qual é o problema? / O que houve?", at: "Nada sério, só estou com uma leve dor de cabeça de olhar para a tela o dia todo." },
+      { id: 85, cat: "futuro", q: "Will you get up at 4 am tomorrow?", a: "No, definitely not! I'll wake up around 7 a.m. as usual.", qt: "Você vai se levantar às 4 da manhã amanhã?", at: "Não, com certeza não! Vou acordar por volta das 7h, como de costume." },
+      { id: 86, cat: "futuro", q: "What time will you go home?", a: "I'll probably go home around 9:00 p.m. after finishing my class.", qt: "A que horas você vai para casa?", at: "Provavelmente irei para casa por volta das 21h depois de terminar minha aula." },
+      { id: 87, cat: "futuro", q: "Would you like to be a top model?", a: "No, I wouldn't. I'm a bit shy, so I prefer staying behind the scenes.", qt: "Você gostaria de ser um(a) top model?", at: "Não, não gostaria. Sou um pouco tímido, então prefiro ficar nos bastidores." },
+      { id: 88, cat: "futuro", q: "Would you like to speak 10 languages?", a: "Yes, I'd love that! It would make traveling and meeting people so much easier.", qt: "Você gostaria de falar 10 idiomas?", at: "Sim, eu adoraria! Isso tornaria viajar e conhecer pessoas muito mais fácil." },
+      { id: 89, cat: "futuro", q: "Would you like to travel around the world?", a: "Absolutely! Visiting different countries and experiencing new cultures is my biggest dream.", qt: "Você gostaria de viajar ao redor do mundo?", at: "Com certeza! Visitar países diferentes e vivenciar novas culturas é o meu maior sonho." },
+      { id: 90, cat: "futuro", q: "Would you like to get sick?", a: "No, nobody wants to get sick! I always try to stay healthy.", qt: "Você gostaria de ficar doente?", at: "Não, ninguém quer ficar doente! Eu sempre tento me manter saudável." },
+      { id: 91, cat: "futuro", q: "Would you like to be a doctor?", a: "I really admire doctors, but I wouldn't like to be one because it's very stressful.", qt: "Você gostaria de ser médico?", at: "Eu admiro muito os médicos, mas não gostaria de ser um porque é muito estressante." },
+      { id: 92, cat: "futuro", q: "Shall I call a taxi?", a: "Yes, please, that would be very helpful since it's starting to rain.", qt: "Devo chamar um táxi?", at: "Sim, por favor, isso ajudaria muito já que está começando a chover." },
+      { id: 93, cat: "futuro", q: "What will you do after the class?", a: "After the class, I'll go home, have a quick dinner, and relax.", qt: "O que você vai fazer depois da aula?", at: "Depois da aula, vou para casa, jantar algo rápido e relaxar." },
+      { id: 94, cat: "futuro", q: "Who would you like to travel with?", a: "I'd love to travel with my best friends or my family.", qt: "Com quem você gostaria de viajar?", at: "Eu adoraria viajar com meus melhores amigos ou com minha família." },
+      { id: 95, cat: "futuro", q: "Where will you go next year?", a: "I hope I'll go to Europe next year, maybe to Portugal or Italy.", qt: "Aonde você vai no ano que vem?", at: "Espero ir para a Europa no ano que vem, talvez para Portugal ou Itália." },
+      { id: 96, cat: "futuro", q: "What must you do now?", a: "I must finish an important report before the end of the day.", qt: "O que você deve fazer agora?", at: "Eu devo terminar um relatório importante antes do fim do dia." },
+      { id: 97, cat: "futuro", q: "Must you catch a plane?", a: "No, I don't have to catch a plane today; my flight isn't until next week.", qt: "Você precisa pegar um avião?", at: "Não, não preciso pegar um avião hoje; meu voo é só na semana que vem." },
+      { id: 98, cat: "tobe", q: "Are you in a hurry?", a: "Not really, I have plenty of time before my next appointment.", qt: "Você está com pressa?", at: "Na verdade não, tenho bastante tempo antes do meu próximo compromisso." },
+      { id: 99, cat: "continuous", q: "How are you feeling today?", a: "I'm feeling really good today, much more rested than yesterday.", qt: "Como você está se sentindo hoje?", at: "Estou me sentindo muito bem hoje, bem mais descansado do que ontem." },
+      { id: 100, cat: "futuro", q: "Should you study more?", a: "Yes, I definitely should study more if I want to become fluent faster.", qt: "Você deveria estudar mais?", at: "Sim, eu com certeza deveria estudar mais se quiser ficar fluente mais rápido." },
+      { id: 101, cat: "tobe", q: "Are there doctors in your family?", a: "Yes, my cousin is a pediatrician, and my uncle is a cardiologist.", qt: "Há médicos na sua família?", at: "Sim, minha prima é pediatra e meu tio é cardiologista." },
+      { id: 102, cat: "rotina", q: "Do you have an ID card?", a: "Yes, I always carry my ID card in my wallet.", qt: "Você tem documento de identidade?", at: "Sim, eu sempre carrego meu documento de identidade na carteira." },
+      { id: 103, cat: "futuro", q: "Must you show your ID card when you come to the school?", a: "Yes, we must show our ID card at the reception desk for security reasons.", qt: "Você precisa mostrar sua identidade quando vem para a escola?", at: "Sim, precisamos mostrar nossa identidade na recepção por motivos de segurança." },
+      { id: 104, cat: "futuro", q: "Would you like to be a salesman?", a: "I don't think so; I'm not very good at convincing people to buy things.", qt: "Você gostaria de ser vendedor?", at: "Acho que não; não sou muito bom em convencer as pessoas a comprar coisas." },
+      { id: 105, cat: "rotina", q: "Do you have an appointment?", a: "Yes, I have a dentist appointment at 4:00 p.m. today.", qt: "Você tem hora marcada / um compromisso?", at: "Sim, tenho uma consulta no dentista às 16h hoje." },
+      { id: 106, cat: "futuro", q: "Shall we go?", a: "Yes, let's go! I'm completely ready.", qt: "Vamos embora?", at: "Sim, vamos! Estou completamente pronto." },
+      { id: 107, cat: "futuro", q: "Would you like to have dinner with us?", a: "I'd love to! Thank you so much for the invitation.", qt: "Você gostaria de jantar conosco?", at: "Eu adoraria! Muito obrigado pelo convite." },
+      { id: 108, cat: "passado", q: "Where were you last week?", a: "Last week I was at home working and catching up on some reading.", qt: "Onde você estava na semana passada?", at: "Na semana passada eu estava em casa trabalhando e colocando algumas leituras em dia." },
+      { id: 109, cat: "passado", q: "Where were you last month?", a: "Last month I was at the beach for a few days with my family.", qt: "Onde você estava no mês passado?", at: "No mês passado eu estava na praia por alguns dias com minha família." },
+      { id: 110, cat: "passado", q: "Where were you born?", a: "I was born in Brazil, in a small town in the state of Paraná.", qt: "Onde você nasceu?", at: "Eu nasci no Brasil, em uma cidade pequena no estado do Paraná." },
+      { id: 111, cat: "tobe", q: "What’s Brazil like?", a: "Brazil is a vibrant country with warm people, amazing nature, and delicious food.", qt: "Como é o Brasil?", at: "O Brasil é um país vibrante com pessoas acolhedoras, natureza incrível e comida deliciosa." },
+      { id: 112, cat: "tobe", q: "What’s your city like?", a: "My city is peaceful, friendly, and a very comfortable place to live.", qt: "Como é a sua cidade?", at: "Minha cidade é tranquila, amigável e um lugar muito confortável para se viver." },
+      { id: 113, cat: "futuro", q: "Where will you spend your next vacation?", a: "I'll probably spend my next vacation in the mountains to relax and enjoy nature.", qt: "Onde você vai passar suas próximas férias?", at: "Provavelmente vou passar minhas próximas férias nas montanhas para relaxar e curtir a natureza." },
+      { id: 114, cat: "passado", q: "Who was your first teacher?", a: "My first teacher was Mrs. Clara; she was super kind and patient.", qt: "Quem foi o seu primeiro professor?", at: "Minha primeira professora foi a Dona Clara; ela era super gentil e paciente." },
+      { id: 115, cat: "passado", q: "Who was the first man to set foot on the moon?", a: "Neil Armstrong was the first man to set foot on the moon, in 1969.", qt: "Quem foi o primeiro homem a pisar na lua?", at: "Neil Armstrong foi o primeiro homem a pisar na lua, em 1969." },
+      { id: 116, cat: "passado", q: "Why were you crying last night?", a: "I was crying because I watched a really emotional movie.", qt: "Por que você estava chorando ontem à noite?", at: "Eu estava chorando porque assisti a um filme muito emocionante." },
+      { id: 117, cat: "passado", q: "Why were there so many police officers at the bank?", a: "Apparently, the security alarm went off by mistake, so they came to check.", qt: "Por que havia tantos policiais no banco?", at: "Aparentemente, o alarme de segurança disparou por engano, então eles vieram verificar." },
+      { id: 118, cat: "passado", q: "When were you absent from class?", a: "I was absent two weeks ago because I had a bad cold.", qt: "Quando você faltou à aula?", at: "Eu faltei há duas semanas porque peguei um resfriado forte." },
+      { id: 119, cat: "passado", q: "How was your day?", a: "My day was pretty good! It was busy, but I managed to finish everything I planned.", qt: "Como foi o seu dia?", at: "Meu dia foi muito bom! Foi corrido, mas consegui terminar tudo o que planejei." },
+      { id: 120, cat: "passado", q: "What time were you born?", a: "My mother told me I was born early in the morning, around 5:15 a.m.", qt: "A que horas você nasceu?", at: "Minha mãe me contou que nasci bem cedo de manhã, por volta das 5h15." },
+      { id: 121, cat: "passado", q: "Where were you at this time yesterday?", a: "At this time yesterday, I was at the gym working out.", qt: "Onde você estava a esta hora ontem?", at: "A esta hora ontem, eu estava na academia malhando." },
+      { id: 122, cat: "passado", q: "Were you at home last night?", a: "Yes, I stayed at home last night and cooked pasta for dinner.", qt: "Você estava em casa ontem à noite?", at: "Sim, fiquei em casa ontem à noite e fiz macarrão para o jantar." },
+      { id: 123, cat: "passado", q: "Were you born in Russia?", a: "No, I wasn't born in Russia; I was born in Brazil.", qt: "Você nasceu na Rússia?", at: "Não, eu não nasci na Rússia; eu nasci no Brasil." },
+      { id: 124, cat: "passado", q: "Was she sleeping when I called?", a: "Yes, she was already fast asleep, so I didn't want to wake her up.", qt: "Ela estava dormindo quando eu liguei?", at: "Sim, ela já estava dormindo profundamente, então não quis acordá-la." },
+      { id: 125, cat: "tobe", q: "Is there a mall close by?", a: "Yes, there's a shopping mall about ten minutes away by car.", qt: "Há um shopping por perto?", at: "Sim, há um shopping a cerca de dez minutos de carro." },
+      { id: 126, cat: "passado", q: "Did you begin your English course in January?", a: "No, I actually began my English course in March.", qt: "Você começou seu curso de inglês em janeiro?", at: "Não, na verdade comecei meu curso de inglês em março." },
+      { id: 127, cat: "passado", q: "When did you begin your English course?", a: "I began my English course about a year and a half ago.", qt: "Quando você começou seu curso de inglês?", at: "Comecei meu curso de inglês há cerca de um ano e meio." },
+      { id: 128, cat: "passado", q: "How many students were there in your classroom when you began?", a: "There were around twelve students in my classroom when I started.", qt: "Quantos alunos havia na sua sala de aula quando você começou?", at: "Havia cerca de doze alunos na minha sala de aula quando comecei." },
+      { id: 129, cat: "futuro", q: "Will you continue studying or will you give up?", a: "I'll definitely continue studying! I'm determined to become fluent.", qt: "Você vai continuar estudando ou vai desistir?", at: "Com certeza vou continuar estudando! Estou determinado a ficar fluente." },
+      { id: 130, cat: "passado", q: "Did you study hard this semester?", a: "Yes, I studied really hard and practiced speaking almost every day.", qt: "Você estudou bastante neste semestre?", at: "Sim, estudei muito e pratiquei a fala quase todos os dias." },
+      { id: 131, cat: "passado", q: "What time did you get up today?", a: "Today I got up at 6:45 a.m. and immediately made some coffee.", qt: "A que horas você se levantou hoje?", at: "Hoje me levantei às 6h45 e fiz café imediatamente." },
+      { id: 132, cat: "passado", q: "Who told you to come?", a: "My friend Lucas told me to come because he said the event would be great.", qt: "Quem disse para você vir?", at: "Meu amigo Lucas me disse para vir porque falou que o evento seria ótimo." },
+      { id: 133, cat: "passado", q: "Who woke you up?", a: "My alarm clock woke me up, as it does every morning.", qt: "Quem acordou você?", at: "Meu despertador me acordou, como faz todas as manhãs." },
+      { id: 134, cat: "passado", q: "What did you do after you woke up?", a: "After I woke up, I brushed my teeth, took a shower, and had breakfast.", qt: "O que você fez depois que acordou?", at: "Depois que acordei, escovei os dentes, tomei banho e tomei café da manhã." },
+      { id: 135, cat: "passado", q: "Did you sleep well last night?", a: "Yes, I slept like a baby for eight full hours.", qt: "Você dormiu bem ontem à noite?", at: "Sim, dormi como um bebê por oito horas inteiras." },
+      { id: 136, cat: "passado", q: "Did you have nightmares?", a: "No, I didn't have any nightmares; I don't even remember my dreams.", qt: "Você teve pesadelos?", at: "Não, não tive nenhum pesadelo; nem me lembro dos meus sonhos." },
+      { id: 137, cat: "passado", q: "What did you do last Sunday?", a: "Last Sunday I had a barbecue with my family and watched a football match.", qt: "O que você fez no domingo passado?", at: "No domingo passado fiz um churrasco com minha família e assisti a um jogo de futebol." },
+      { id: 138, cat: "passado", q: "How many people were there in your house yesterday?", a: "There were four people in my house yesterday: my parents, my sister, and me.", qt: "Quantas pessoas havia na sua casa ontem?", at: "Havia quatro pessoas na minha casa ontem: meus pais, minha irmã e eu." },
+      { id: 139, cat: "passado", q: "How often did Brazil win the world cup?", a: "Brazil won the FIFA World Cup five times—more than any other country.", qt: "Quantas vezes o Brasil ganhou a Copa do Mundo?", at: "O Brasil ganhou a Copa do Mundo da FIFA cinco vezes — mais do que qualquer outro país." },
+      { id: 140, cat: "passado", q: "Where did you leave your car?", a: "I left my car in the parking lot right across the street.", qt: "Onde você deixou o seu carro?", at: "Deixei meu carro no estacionamento bem do outro lado da rua." },
+      { id: 141, cat: "passado", q: "What did you buy last week?", a: "Last week I bought a new pair of running shoes and a backpack.", qt: "O que você comprou na semana passada?", at: "Na semana passada comprei um par novo de tênis de corrida e uma mochila." },
+      { id: 142, cat: "futuro", q: "May I smoke here?", a: "I'm sorry, you may not. This is a non-smoking area.", qt: "Posso fumar aqui?", at: "Sinto muito, não pode. Esta é uma área para não fumantes." },
+      { id: 143, cat: "continuous", q: "Are you wearing your new shoes?", a: "Yes, I am! They're super comfortable for walking.", qt: "Você está usando seus sapatos novos?", at: "Sim, estou! Eles são super confortáveis para caminhar." },
+      { id: 144, cat: "tobe", q: "Are you busy this weekend?", a: "I'm a bit busy on Saturday morning, but I'm completely free on Sunday.", qt: "Você está ocupado neste fim de semana?", at: "Estou um pouco ocupado no sábado de manhã, mas estou completamente livre no domingo." },
+      { id: 145, cat: "passado", q: "Could you speak English one year ago?", a: "I could understand a little bit, but I couldn't hold a conversation like I can now.", qt: "Você conseguia falar inglês há um ano?", at: "Eu conseguia entender um pouco, mas não conseguia manter uma conversa como consigo agora." },
+      { id: 146, cat: "passado", q: "Was I in the classroom 5 minutes ago?", a: "Yes, you were here five minutes ago talking to another student.", qt: "Eu estava na sala de aula há 5 minutos?", at: "Sim, você estava aqui há cinco minutos conversando com outro aluno." },
+      { id: 147, cat: "passado", q: "Were your friends with you this morning?", a: "No, they weren't. I spent the morning by myself studying.", qt: "Seus amigos estavam com você hoje de manhã?", at: "Não, não estavam. Passei a manhã sozinho estudando." },
+      { id: 148, cat: "tobe", q: "How much is it?", a: "It's twenty-five dollars, including tax.", qt: "Quanto custa isso?", at: "Custa vinte e cinco dólares, já com os impostos." }
+    ];
+
+    const CATEGORY_LABELS = {
+      rotina: { name: "Rotina & Present Simple", badge: "bg-sky-50 text-sky-700 border-sky-200" },
+      tobe: { name: "To Be & Descrições", badge: "bg-violet-50 text-violet-700 border-violet-200" },
+      continuous: { name: "Present Continuous", badge: "bg-teal-50 text-teal-700 border-teal-200" },
+      futuro: { name: "Futuro & Modais", badge: "bg-amber-50 text-amber-800 border-amber-200" },
+      passado: { name: "Passado", badge: "bg-rose-50 text-rose-700 border-rose-200" }
+    };
+
+    // =========================================================================
+    // 2. ESTADO DA APLICAÇÃO & PERSISTÊNCIA
+    // =========================================================================
+    const STORAGE_KEY = "b1_conversation_practiced_v1";
+    let practicedSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) practicedSet = new Set(saved);
+    } catch (e) {
+      practicedSet = new Set();
+    }
+
+    let showAllTranslations = false;
+    let practiceMode = false;
+    let speechRate = 1.0;
+    let availableVoices = [];
+    let selectedVoiceURI = "";
+    let activeAudioBtn = null;
+    let dialogueTimeout = null;
+    let currentDialogueId = null;
+
+    // Estados individuais por card (mantidos durante filtros)
+    const revealedTranslations = new Set();
+    const revealedAnswers = new Set();
+
+    // =========================================================================
+    // 3. ELEMENTOS DO DOM
+    // =========================================================================
+    const cardsContainer = document.getElementById("cards-container");
+    const emptyState = document.getElementById("empty-state");
+    const searchInput = document.getElementById("search-input");
+    const categorySelect = document.getElementById("category-select");
+    const voiceSelect = document.getElementById("voice-select");
+    const speedNormalBtn = document.getElementById("speed-normal");
+    const speedSlowBtn = document.getElementById("speed-slow");
+    const toggleAllTransBtn = document.getElementById("btn-toggle-all-translations");
+    const labelToggleTrans = document.getElementById("label-toggle-translations");
+    const practiceModeBtn = document.getElementById("btn-practice-mode");
+    const labelPracticeMode = document.getElementById("label-practice-mode");
+    const stopAudioBtn = document.getElementById("btn-stop-audio");
+    const visibleCountEl = document.getElementById("visible-count");
+    const progressTextEl = document.getElementById("progress-text");
+    const progressBarEl = document.getElementById("progress-bar");
+    const resetProgressBtn = document.getElementById("btn-reset-progress");
+    const clearFiltersBtn = document.getElementById("btn-clear-filters");
+    const speechWarningEl = document.getElementById("speech-warning");
+    const confirmModal = document.getElementById("confirm-modal");
+    const modalCancel = document.getElementById("modal-cancel");
+    const modalConfirm = document.getElementById("modal-confirm");
+
+    // =========================================================================
+    // 4. WEB SPEECH API (VOZES E REPRODUÇÃO)
+    // =========================================================================
+    const supportsSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+    if (!supportsSpeech) {
+      speechWarningEl.classList.remove("hidden");
+    }
+
+    function loadEnglishVoices() {
+      if (!supportsSpeech) return;
+      const allVoices = window.speechSynthesis.getVoices();
+      const enVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+
+      // Prioriza en-US e en-GB
+      enVoices.sort((a, b) => {
+        const score = (v) => {
+          const l = v.lang.toLowerCase();
+          if (l === "en-us") return 0;
+          if (l === "en-gb") return 1;
+          return 2;
+        };
+        return score(a) - score(b) || a.name.localeCompare(b.name);
+      });
+
+      availableVoices = enVoices;
+      voiceSelect.innerHTML = "";
+
+      if (enVoices.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Voz padrão (en-US)";
+        voiceSelect.appendChild(opt);
+        return;
+      }
+
+      enVoices.forEach(voice => {
+        const opt = document.createElement("option");
+        opt.value = voice.voiceURI;
+        opt.textContent = `${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      if (selectedVoiceURI && enVoices.some(v => v.voiceURI === selectedVoiceURI)) {
+        voiceSelect.value = selectedVoiceURI;
+      } else {
+        selectedVoiceURI = enVoices[0].voiceURI;
+        voiceSelect.value = selectedVoiceURI;
+      }
+    }
+
+    if (supportsSpeech) {
+      loadEnglishVoices();
+      if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = loadEnglishVoices;
+      }
+    }
+
+    function stopAllAudio() {
+      if (dialogueTimeout) {
+        clearTimeout(dialogueTimeout);
+        dialogueTimeout = null;
+      }
+      currentDialogueId = null;
+      if (supportsSpeech) {
+        window.speechSynthesis.cancel();
+      }
+      clearActiveAudioButton();
+      stopAudioBtn.classList.add("hidden");
+    }
+
+    function clearActiveAudioButton() {
+      if (activeAudioBtn) {
+        activeAudioBtn.classList.remove("speaking-active", "ring-2", "ring-indigo-500", "bg-indigo-600", "text-white", "border-indigo-600");
+        const defaultClasses = activeAudioBtn.dataset.defaultClasses;
+        if (defaultClasses) {
+          activeAudioBtn.className = defaultClasses;
+        }
+        const iconSpan = activeAudioBtn.querySelector(".audio-icon");
+        if (iconSpan && activeAudioBtn.dataset.defaultIcon) {
+          iconSpan.textContent = activeAudioBtn.dataset.defaultIcon;
+        }
+        activeAudioBtn = null;
+      }
+    }
+
+    function setActiveAudioButton(btn) {
+      clearActiveAudioButton();
+      activeAudioBtn = btn;
+      btn.classList.add("speaking-active", "ring-2", "ring-indigo-500", "!bg-indigo-600", "!text-white", "!border-indigo-600");
+      const iconSpan = btn.querySelector(".audio-icon");
+      if (iconSpan) {
+        iconSpan.textContent = "🔊";
+      }
+      stopAudioBtn.classList.remove("hidden");
+    }
+
+    function createUtterance(text) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = speechRate;
+      const chosen = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang;
+      }
+      return utter;
+    }
+
+    function speakSingle(text, btn) {
+      if (!supportsSpeech) return;
+      // Se clicar no mesmo botão que já está tocando, para o áudio
+      if (activeAudioBtn === btn) {
+        stopAllAudio();
+        return;
+      }
+      stopAllAudio();
+      setActiveAudioButton(btn);
+
+      const utter = createUtterance(text);
+      utter.onend = () => {
+        clearActiveAudioButton();
+        stopAudioBtn.classList.add("hidden");
+      };
+      utter.onerror = () => {
+        clearActiveAudioButton();
+        stopAudioBtn.classList.add("hidden");
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakDialogue(questionText, answerText, btn, id) {
+      if (!supportsSpeech) return;
+      if (activeAudioBtn === btn) {
+        stopAllAudio();
+        return;
+      }
+      stopAllAudio();
+      setActiveAudioButton(btn);
+      currentDialogueId = id;
+
+      const qUtter = createUtterance(questionText);
+      qUtter.onend = () => {
+        if (currentDialogueId !== id) return;
+        dialogueTimeout = setTimeout(() => {
+          if (currentDialogueId !== id) return;
+          const aUtter = createUtterance(answerText);
+          aUtter.onend = () => {
+            if (currentDialogueId === id) {
+              clearActiveAudioButton();
+              stopAudioBtn.classList.add("hidden");
+              currentDialogueId = null;
+            }
+          };
+          aUtter.onerror = () => {
+            clearActiveAudioButton();
+            stopAudioBtn.classList.add("hidden");
+            currentDialogueId = null;
+          };
+          window.speechSynthesis.speak(aUtter);
+        }, 550);
+      };
+      qUtter.onerror = () => {
+        clearActiveAudioButton();
+        stopAudioBtn.classList.add("hidden");
+        currentDialogueId = null;
+      };
+      window.speechSynthesis.speak(qUtter);
+    }
+
+    // =========================================================================
+    // 5. PROGRESSO & LOCALSTORAGE
+    // =========================================================================
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...practicedSet]));
+      } catch (e) {
+        // Ignora erro de quota/privacidade
+      }
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = QUESTIONS_DATA.length;
+      const done = practicedSet.size;
+      const pct = Math.round((done / total) * 100);
+      progressTextEl.textContent = `${done} / ${total} (${pct}%)`;
+      progressBarEl.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 6. RENDERIZAÇÃO DOS CARDS
+    // =========================================================================
+    function getFilteredQuestions() {
+      const term = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+
+      return QUESTIONS_DATA.filter(item => {
+        if (cat !== "all" && item.cat !== cat) return false;
+        if (!term) return true;
+        return (
+          String(item.id) === term ||
+          item.q.toLowerCase().includes(term) ||
+          item.a.toLowerCase().includes(term) ||
+          item.qt.toLowerCase().includes(term) ||
+          item.at.toLowerCase().includes(term)
+        );
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCards() {
+      const list = getFilteredQuestions();
+      visibleCountEl.textContent = list.length;
+
+      if (list.length === 0) {
+        cardsContainer.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      const fragment = document.createDocumentFragment();
+
+      list.forEach(item => {
+        const isPracticed = practicedSet.has(item.id);
+        const isTransVisible = showAllTranslations || revealedTranslations.has(item.id);
+        const isAnswerHidden = practiceMode && !revealedAnswers.has(item.id);
+        const catInfo = CATEGORY_LABELS[item.cat] || { name: "Geral", badge: "bg-slate-100 text-slate-700 border-slate-200" };
+
+        const card = document.createElement("article");
+        card.className = `bg-white rounded-2xl border transition-all duration-200 shadow-xs hover:shadow-md ${
+          isPracticed ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="p-4 sm:p-6">
+            <!-- Topo do Card: Número, Categoria e Checkbox Praticada -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-xs">
+                  #${item.id}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border ${catInfo.badge}">
+                  ${catInfo.name}
+                </span>
+              </div>
+
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition ${
+                isPracticed
+                  ? "bg-emerald-50 border-emerald-300 text-emerald-800"
+                  : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
+              }">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 rounded accent-emerald-600 cursor-pointer practiced-checkbox"
+                  data-id="${item.id}"
+                  ${isPracticed ? "checked" : ""}
+                />
+                <span>Praticada</span>
+              </label>
+            </div>
+
+            <!-- Bloco da Pergunta -->
+            <div class="mb-4">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="flex-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Pergunta (EN)</span>
+                  <p class="text-base sm:text-lg font-bold text-slate-900 mt-0.5 leading-snug">
+                    ${escapeHtml(item.q)}
+                  </p>
+                  <p class="text-sm text-slate-600 mt-1.5 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 ${isTransVisible ? "" : "hidden"} trans-q">
+                    <span class="font-semibold text-slate-500">PT:</span> ${escapeHtml(item.qt)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="btn-speak-q shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition"
+                  data-default-classes="btn-speak-q shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition"
+                  data-default-icon="🔈"
+                >
+                  <span class="audio-icon">🔈</span>
+                  <span>Ouvir Pergunta</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bloco da Resposta -->
+            <div class="bg-slate-50/80 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="flex-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Resposta Sugerida (B1)</span>
+
+                  <div class="answer-content ${isAnswerHidden ? "hidden" : ""}">
+                    <p class="text-sm sm:text-base font-medium text-slate-800 mt-1 leading-relaxed">
+                      ${escapeHtml(item.a)}
+                    </p>
+                    <p class="text-sm text-slate-600 mt-2 bg-white border border-slate-200 rounded-xl px-3 py-2 ${isTransVisible ? "" : "hidden"} trans-a">
+                      <span class="font-semibold text-slate-500">PT:</span> ${escapeHtml(item.at)}
+                    </p>
+                  </div>
+
+                  <div class="answer-hidden-placeholder ${isAnswerHidden ? "" : "hidden"} mt-2">
+                    <p class="text-xs sm:text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 inline-flex items-center gap-2">
+                      <span>🧠</span> Tente responder em voz alta primeiro!
+                    </p>
+                    <button
+                      type="button"
+                      class="btn-reveal-answer ml-2 mt-2 sm:mt-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition"
+                    >
+                      Mostrar Resposta
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn-speak-a shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition"
+                  data-default-classes="btn-speak-a shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition"
+                  data-default-icon="🔈"
+                >
+                  <span class="audio-icon">🔈</span>
+                  <span>Ouvir Resposta</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Rodapé do Card: Ouvir Diálogo + Toggle Tradução -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5">
+              <button
+                type="button"
+                class="btn-speak-dialogue inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition"
+                data-default-classes="btn-speak-dialogue inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition"
+                data-default-icon="▶️"
+              >
+                <span class="audio-icon">▶️</span>
+                <span>Ouvir Diálogo</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn-toggle-trans inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition"
+              >
+                <span>${isTransVisible ? "🙈 Ocultar Tradução" : "👁️ Ver Tradução"}</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Eventos do Card
+        const btnQ = card.querySelector(".btn-speak-q");
+        const btnA = card.querySelector(".btn-speak-a");
+        const btnDialogue = card.querySelector(".btn-speak-dialogue");
+        const btnToggleTrans = card.querySelector(".btn-toggle-trans");
+        const btnRevealAnswer = card.querySelector(".btn-reveal-answer");
+        const checkbox = card.querySelector(".practiced-checkbox");
+
+        btnQ.addEventListener("click", () => speakSingle(item.q, btnQ));
+        btnA.addEventListener("click", () => speakSingle(item.a, btnA));
+        btnDialogue.addEventListener("click", () => speakDialogue(item.q, item.a, btnDialogue, item.id));
+
+        btnToggleTrans.addEventListener("click", () => {
+          const transQ = card.querySelector(".trans-q");
+          const transA = card.querySelector(".trans-a");
+          const currentlyHidden = transQ.classList.contains("hidden");
+          if (currentlyHidden) {
+            transQ.classList.remove("hidden");
+            transA.classList.remove("hidden");
+            revealedTranslations.add(item.id);
+            btnToggleTrans.innerHTML = "<span>🙈 Ocultar Tradução</span>";
+          } else {
+            transQ.classList.add("hidden");
+            transA.classList.add("hidden");
+            revealedTranslations.delete(item.id);
+            btnToggleTrans.innerHTML = "<span>👁️ Ver Tradução</span>";
+          }
+        });
+
+        if (btnRevealAnswer) {
+          btnRevealAnswer.addEventListener("click", () => {
+            revealedAnswers.add(item.id);
+            card.querySelector(".answer-content").classList.remove("hidden");
+            card.querySelector(".answer-hidden-placeholder").classList.add("hidden");
+          });
+        }
+
+        checkbox.addEventListener("change", (e) => {
+          if (e.target.checked) {
+            practicedSet.add(item.id);
+            card.classList.remove("border-slate-200");
+            card.classList.add("border-emerald-300", "bg-emerald-50/20");
+            e.target.closest("label").className = "inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition bg-emerald-50 border-emerald-300 text-emerald-800";
+          } else {
+            practicedSet.delete(item.id);
+            card.classList.add("border-slate-200");
+            card.classList.remove("border-emerald-300", "bg-emerald-50/20");
+            e.target.closest("label").className = "inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100";
+          }
+          saveProgress();
+        });
+
+        fragment.appendChild(card);
+      });
+
+      cardsContainer.innerHTML = "";
+      cardsContainer.appendChild(fragment);
+    }
+
+    // =========================================================================
+    // 7. EVENTOS GLOBAIS
+    // =========================================================================
+    searchInput.addEventListener("input", renderCards);
+    categorySelect.addEventListener("change", renderCards);
+
+    voiceSelect.addEventListener("change", (e) => {
+      selectedVoiceURI = e.target.value;
+    });
+
+    speedNormalBtn.addEventListener("click", () => {
+      speechRate = 1.0;
+      speedNormalBtn.className = "flex-1 py-2 text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition";
+      speedSlowBtn.className = "flex-1 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition";
+    });
+
+    speedSlowBtn.addEventListener("click", () => {
+      speechRate = 0.75;
+      speedSlowBtn.className = "flex-1 py-2 text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition";
+      speedNormalBtn.className = "flex-1 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition";
+    });
+
+    toggleAllTransBtn.addEventListener("click", () => {
+      showAllTranslations = !showAllTranslations;
+      revealedTranslations.clear();
+      labelToggleTrans.textContent = showAllTranslations
+        ? "Ocultar Todas as Traduções"
+        : "Mostrar Todas as Traduções";
+      toggleAllTransBtn.className = showAllTranslations
+        ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 border border-indigo-600 transition"
+        : "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition";
+      renderCards();
+    });
+
+    practiceModeBtn.addEventListener("click", () => {
+      practiceMode = !practiceMode;
+      revealedAnswers.clear();
+      labelPracticeMode.textContent = practiceMode
+        ? "Modo Prática: Mostrar Respostas"
+        : "Modo Prática: Ocultar Respostas";
+      practiceModeBtn.className = practiceMode
+        ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white hover:bg-amber-700 border border-amber-600 transition"
+        : "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition";
+      renderCards();
+    });
+
+    stopAudioBtn.addEventListener("click", stopAllAudio);
+
+    clearFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      categorySelect.value = "all";
+      renderCards();
+    });
+
+    // Modal de confirmação para zerar progresso
+    resetProgressBtn.addEventListener("click", () => {
+      confirmModal.classList.remove("hidden");
+    });
+
+    modalCancel.addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+    });
+
+    modalConfirm.addEventListener("click", () => {
+      practicedSet.clear();
+      saveProgress();
+      renderCards();
+      confirmModal.classList.add("hidden");
+    });
+
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) confirmModal.classList.add("hidden");
+    });
+
+    // =========================================================================
+    // 8. INICIALIZAÇÃO
+    // =========================================================================
+    updateProgressUI();
+    renderCards();
+  </script>
+</body>
+</html>
